@@ -1,1 +1,1732 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laboratório Científico</title>
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#115e59">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* TELA DE LOGIN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #134e4a, #0d9488);
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px #0003;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: #ccfbf1;
+    color: #0f766e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.logo svg {
+    width: 42px;
+    height: 42px;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #115e59;
+    font-size: 26px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin: 10px 0 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #99f6e4;
+    border-color: #0f766e;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: none;
+    border: none;
+    color: #64748b;
+}
+
+.primary-button {
+    width: 100%;
+    background: #0f766e;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.primary-button:hover {
+    background: #115e59;
+}
+
+.secondary-button {
+    width: 100%;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.message {
+    color: #dc2626;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.message.success {
+    color: #15803d;
+}
+
+.restricted {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #115e59;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-title h1 {
+    font-size: 24px;
+}
+
+.header-title p {
+    color: #ccfbf1;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.header-title > svg {
+    width: 40px;
+    height: 40px;
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-button {
+    background: #ffffff15;
+    color: white;
+    border: 1px solid #ffffff40;
+    padding: 10px 14px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.header-button:hover {
+    background: #ffffff30;
+}
+
+.header-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 25px;
+    flex: 1;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    color: #115e59;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.user-information {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.date {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* MÓDULOS */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.module {
+    background: white;
+    border: none;
+    border-top: 4px solid var(--color);
+    border-radius: 10px;
+    padding: 22px 12px;
+    text-align: center;
+    color: #1e293b;
+    box-shadow: 0 3px 10px #0000000a;
+    transition: 0.2s;
+}
+
+.module:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000015;
+}
+
+.module-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--light);
+    color: var(--color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.module-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.module h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.module p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+footer {
+    background: #e2e8f0;
+    color: #64748b;
+    padding: 18px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* JANELAS */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+.modal-content h2 {
+    color: #115e59;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+
+    .modules {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .modules {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .header-title h1 {
+        font-size: 18px;
+    }
+
+    .header-title > svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .module {
+        padding: 18px 8px;
+    }
+
+    .module h3 {
+        font-size: 13px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE LOGIN -->
+
+<section id="loginScreen" class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">
+            <i data-lucide="microscope"></i>
+        </div>
+
+        <h1>Laboratório Científico</h1>
+
+        <p class="subtitle">
+            Sistema Integrado de Gestão Laboratorial
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">E-mail</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Senha</label>
+
+            <div class="password-field">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="toggle-password"
+                    aria-label="Mostrar ou ocultar senha"
+                >
+                    <i data-lucide="eye"></i>
+                </button>
+
+            </div>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="primary-button"
+                disabled
+            >
+                Conectando...
+            </button>
+
+        </form>
+
+        <p id="loginMessage"
+           class="message"
+           role="status"></p>
+
+        <p class="restricted">
+            Sistema de acesso restrito a usuários autorizados.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardScreen" class="dashboard" hidden>
+
+    <header>
+
+        <div class="header-title">
+
+            <i data-lucide="microscope"></i>
+
+            <div>
+                <h1>LABORATÓRIO CIENTÍFICO</h1>
+
+                <p>
+                    Sistema Integrado de Gestão Laboratorial
+                </p>
+            </div>
+
+        </div>
+
+        <div class="header-buttons">
+
+            <button
+                id="accountButton"
+                class="header-button"
+            >
+                <i data-lucide="user-round"></i>
+                Minha conta
+            </button>
+
+            <button
+                id="logoutButton"
+                class="header-button"
+            >
+                <i data-lucide="log-out"></i>
+                Sair
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="welcome">
+
+            <h2>Painel de Gestão Laboratorial</h2>
+
+            <p>
+                Selecione um módulo para acessar
+                as ferramentas do laboratório.
+            </p>
+
+            <div class="user-information">
+
+                <strong>Usuário:</strong>
+                <span id="userEmail"></span>
+
+                <br>
+
+                <strong>Perfil:</strong>
+                <span id="userRole"></span>
+
+            </div>
+
+            <div id="currentDate" class="date"></div>
+
+        </div>
+
+        <div id="modules" class="modules"></div>
+
+        <p
+            id="dashboardMessage"
+            class="message"
+            role="status"
+        ></p>
+
+    </main>
+
+    <footer>
+
+        Laboratório Científico &copy;
+        <span id="year"></span>
+        | Sistema Integrado de Gestão Laboratorial
+
+    </footer>
+
+</section>
+
+<!-- MINHA CONTA -->
+
+<div id="accountModal" class="modal" hidden>
+
+    <div class="modal-content">
+
+        <h2>Minha conta</h2>
+
+        <p>
+            E-mail:
+            <strong id="accountEmail"></strong>
+        </p>
+
+        <form id="passwordForm">
+
+            <label for="newPassword">
+                Nova senha
+            </label>
+
+            <input
+                type="password"
+                id="newPassword"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Mínimo de 8 caracteres"
+                required
+            >
+
+            <label for="confirmPassword">
+                Confirmar nova senha
+            </label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <button
+                type="submit"
+                id="changePasswordButton"
+                class="primary-button"
+            >
+                Alterar senha
+            </button>
+
+        </form>
+
+        <p id="accountMessage"
+           class="message"
+           role="status"></p>
+
+        <button
+            type="button"
+            id="closeAccountButton"
+            class="secondary-button"
+        >
+            Fechar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MÓDULO ADMINISTRATIVO -->
+
+<div id="usersModal" class="modal" hidden>
+
+    <div class="modal-content">
+
+        <h2>Gerenciamento de usuários</h2>
+
+        <p>
+            Área exclusiva do administrador.
+        </p>
+
+        <form id="createUserForm">
+
+            <label for="newUserName">
+                Nome completo
+            </label>
+
+            <input
+                type="text"
+                id="newUserName"
+                required
+            >
+
+            <label for="newUserEmail">
+                E-mail
+            </label>
+
+            <input
+                type="email"
+                id="newUserEmail"
+                required
+            >
+
+            <label for="newUserPassword">
+                Senha inicial
+            </label>
+
+            <input
+                type="password"
+                id="newUserPassword"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="newUserRole">
+                Perfil de acesso
+            </label>
+
+            <select id="newUserRole">
+
+                <option value="user">
+                    Usuário
+                </option>
+
+                <option value="admin">
+                    Administrador
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                id="createUserButton"
+                class="primary-button"
+                disabled
+            >
+                Cadastrar usuário
+            </button>
+
+        </form>
+
+        <p id="usersMessage"
+           class="message"
+           role="status">
+            Aguardando configuração da função administrativa.
+        </p>
+
+        <button
+            type="button"
+            id="closeUsersButton"
+            class="secondary-button"
+        >
+            Fechar
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ======================================
+   CONFIGURAÇÃO DO SUPABASE
+====================================== */
+
+const SUPABASE_URL =
+    "https://stosqhnpdlqsogwmioaa.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_zGtV2TbqETycD5K0tKEXeA_ORiWHvwo";
+
+/*
+Ativar somente depois de implementar
+a Edge Function e verificar suas permissões.
+*/
+
+const ADMIN_FUNCTION_READY = false;
+
+let client = null;
+let currentUser = null;
+let isAdmin = false;
+let authVersion = 0;
+
+/* ======================================
+   MÓDULOS
+====================================== */
+
+const modules = [
+
+    {
+        title: "Reagentes",
+        description: "Cadastro e controle de reagentes químicos",
+        icon: "flask-conical",
+        color: "#2563eb",
+        light: "#dbeafe",
+        page: "reagentes.html",
+        available: false
+    },
+
+    {
+        title: "Vidrarias",
+        description: "Inventário e controle de vidrarias",
+        icon: "test-tubes",
+        color: "#0891b2",
+        light: "#cffafe",
+        page: "vidrarias.html",
+        available: false
+    },
+
+    {
+        title: "Equipamentos",
+        description: "Cadastro e especificações técnicas",
+        icon: "microscope",
+        color: "#7c3aed",
+        light: "#ede9fe",
+        page: "equipamentos.html",
+        available: false
+    },
+
+    {
+        title: "Estoque",
+        description: "Entradas, saídas e movimentações",
+        icon: "package",
+        color: "#b45309",
+        light: "#fef3c7",
+        page: "estoque.html",
+        available: false
+    },
+
+    {
+        title: "Soluções Químicas",
+        description: "Preparo, diluição e concentração",
+        icon: "droplets",
+        color: "#0284c7",
+        light: "#e0f2fe",
+        page: "solucoes.html",
+        available: false
+    },
+
+    {
+        title: "Análises Químicas",
+        description: "Métodos analíticos e resultados",
+        icon: "chart-line",
+        color: "#15803d",
+        light: "#dcfce7",
+        page: "analises.html",
+        available: false
+    },
+
+    {
+        title: "Procedimentos (POP)",
+        description: "Procedimentos operacionais padronizados",
+        icon: "clipboard-list",
+        color: "#475569",
+        light: "#e2e8f0",
+        page: "procedimentos.html",
+        available: false
+    },
+
+    {
+        title: "Experimentos",
+        description: "Planejamento e registros experimentais",
+        icon: "flask-round",
+        color: "#9333ea",
+        light: "#f3e8ff",
+        page: "experimentos.html",
+        available: false
+    },
+
+    {
+        title: "Amostras",
+        description: "Identificação e rastreabilidade",
+        icon: "test-tube",
+        color: "#0d9488",
+        light: "#ccfbf1",
+        page: "amostras.html",
+        available: false
+    },
+
+    {
+        title: "Segurança e FDS",
+        description: "Riscos químicos e fichas de segurança",
+        icon: "shield-check",
+        color: "#dc2626",
+        light: "#fee2e2",
+        page: "seguranca.html",
+        available: false
+    },
+
+    {
+        title: "Calibração e Manutenção",
+        description: "Controle metrológico e manutenção",
+        icon: "settings",
+        color: "#64748b",
+        light: "#e2e8f0",
+        page: "calibracao.html",
+        available: false
+    },
+
+    {
+        title: "Resíduos Químicos",
+        description: "Classificação e gerenciamento de resíduos",
+        icon: "recycle",
+        color: "#16a34a",
+        light: "#dcfce7",
+        page: "residuos.html",
+        available: false
+    },
+
+    {
+        title: "Projetos de Pesquisa",
+        description: "Gestão de projetos científicos",
+        icon: "folder",
+        color: "#ca8a04",
+        light: "#fef9c3",
+        page: "projetos.html",
+        available: false
+    },
+
+    {
+        title: "Relatórios",
+        description: "Documentos e indicadores laboratoriais",
+        icon: "file-text",
+        color: "#4338ca",
+        light: "#e0e7ff",
+        page: "relatorios.html",
+        available: false
+    },
+
+    {
+        title: "Usuários",
+        description: "Cadastro e gerenciamento de acessos",
+        icon: "users",
+        color: "#be185d",
+        light: "#fce7f3",
+        page: "usuarios.html",
+        adminOnly: true,
+        available: false
+    }
+
+];
+
+/* ======================================
+   ELEMENTOS
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+const loginScreen = $("loginScreen");
+const dashboardScreen = $("dashboardScreen");
+
+function updateIcons() {
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+}
+
+function setMessage(id, text, success = false) {
+
+    const element = $(id);
+
+    element.textContent = text;
+
+    element.classList.toggle("success", success);
+
+}
+
+/* ======================================
+   DATA
+====================================== */
+
+$("currentDate").textContent =
+    new Date().toLocaleDateString("pt-BR", {
+
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+
+    });
+
+$("year").textContent =
+    new Date().getFullYear();
+
+/* ======================================
+   PERFIL ADMINISTRATIVO
+====================================== */
+
+async function loadProfile() {
+
+    isAdmin = false;
+
+    if (!currentUser) return;
+
+    /*
+    A função administrativa deverá verificar
+    novamente o perfil no servidor.
+
+    A tabela profiles será criada posteriormente
+    com políticas RLS.
+    */
+
+    try {
+
+        const { data, error } = await client
+
+            .from("profiles")
+
+            .select("role")
+
+            .eq("id", currentUser.id)
+
+            .maybeSingle();
+
+        if (!error && data) {
+
+            isAdmin = data.role === "admin";
+
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "Perfil administrativo ainda não configurado."
+        );
+
+    }
+
+}
+
+/* ======================================
+   RENDERIZAR MÓDULOS
+====================================== */
+
+function renderModules() {
+
+    const container = $("modules");
+
+    container.innerHTML = "";
+
+    modules.forEach(module => {
+
+        if (module.adminOnly && !isAdmin) {
+
+            return;
+
+        }
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+
+        card.className = "module";
+
+        card.style.setProperty(
+            "--color",
+            module.color
+        );
+
+        card.style.setProperty(
+            "--light",
+            module.light
+        );
+
+        card.innerHTML = `
+
+            <div class="module-icon">
+                <i data-lucide="${module.icon}"></i>
+            </div>
+
+            <h3>${module.title}</h3>
+
+            <p>${module.description}</p>
+
+        `;
+
+        card.addEventListener("click", () => {
+
+            if (module.adminOnly) {
+
+                if (!isAdmin) return;
+
+                $("usersModal").hidden = false;
+
+                $("createUserButton").disabled =
+                    !ADMIN_FUNCTION_READY;
+
+                return;
+
+            }
+
+            if (module.available) {
+
+                window.location.href = module.page;
+
+            } else {
+
+                setMessage(
+
+                    "dashboardMessage",
+
+                    module.title +
+                    ": módulo em desenvolvimento."
+
+                );
+
+            }
+
+        });
+
+        container.appendChild(card);
+
+    });
+
+    updateIcons();
+
+}
+
+/* ======================================
+   MOSTRAR OU OCULTAR SENHA
+====================================== */
+
+function resetPasswordVisibility() {
+
+    $("password").type = "password";
+
+    $("togglePassword").innerHTML =
+        '<i data-lucide="eye"></i>';
+
+    updateIcons();
+
+}
+
+$("togglePassword").addEventListener(
+
+    "click",
+
+    function () {
+
+        const password = $("password");
+
+        password.type =
+
+            password.type === "password"
+
+            ? "text"
+
+            : "password";
+
+        this.innerHTML =
+
+            password.type === "password"
+
+            ? '<i data-lucide="eye"></i>'
+
+            : '<i data-lucide="eye-off"></i>';
+
+        updateIcons();
+
+    }
+
+);
+
+/* ======================================
+   CONTROLE DE TELAS
+====================================== */
+
+function showLogin() {
+
+    authVersion++;
+
+    currentUser = null;
+
+    isAdmin = false;
+
+    dashboardScreen.hidden = true;
+
+    loginScreen.hidden = false;
+
+    $("accountModal").hidden = true;
+
+    $("usersModal").hidden = true;
+
+    $("modules").innerHTML = "";
+
+    $("userEmail").textContent = "";
+
+    $("accountEmail").textContent = "";
+
+    $("userRole").textContent = "";
+
+    $("passwordForm").reset();
+
+    $("createUserForm").reset();
+
+    $("password").value = "";
+
+    resetPasswordVisibility();
+
+}
+
+async function showDashboard(session) {
+
+    if (!session || !session.user) {
+
+        showLogin();
+
+        return;
+
+    }
+
+    const version = ++authVersion;
+
+    currentUser = session.user;
+
+    await loadProfile();
+
+    if (version !== authVersion) return;
+
+    $("userEmail").textContent =
+        currentUser.email || "";
+
+    $("accountEmail").textContent =
+        currentUser.email || "";
+
+    $("userRole").textContent =
+
+        isAdmin
+
+        ? "Administrador"
+
+        : "Usuário";
+
+    renderModules();
+
+    loginScreen.hidden = true;
+
+    dashboardScreen.hidden = false;
+
+    $("password").value = "";
+
+    resetPasswordVisibility();
+
+    setMessage("loginMessage", "");
+
+    setMessage("dashboardMessage", "");
+
+}
+
+/* ======================================
+   INICIALIZAÇÃO
+====================================== */
+
+async function initialize() {
+
+    try {
+
+        if (!window.supabase) {
+
+            throw new Error(
+                "Biblioteca Supabase indisponível."
+            );
+
+        }
+
+        client = window.supabase.createClient(
+
+            SUPABASE_URL,
+
+            SUPABASE_KEY
+
+        );
+
+        client.auth.onAuthStateChange(
+
+            (event, session) => {
+
+                /*
+                Executar consultas fora do callback
+                de autenticação.
+                */
+
+                setTimeout(() => {
+
+                    if (!session) {
+
+                        showLogin();
+
+                    } else if (
+
+                        dashboardScreen.hidden ||
+
+                        currentUser?.id !== session.user.id
+
+                    ) {
+
+                        showDashboard(session);
+
+                    }
+
+                }, 0);
+
+            }
+
+        );
+
+        const { data, error } =
+
+            await client.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+
+            await showDashboard(data.session);
+
+        } else {
+
+            showLogin();
+
+        }
+
+        $("loginButton").disabled = false;
+
+        $("loginButton").textContent =
+            "Entrar no sistema";
+
+    } catch (error) {
+
+        console.error(error);
+
+        showLogin();
+
+        setMessage(
+
+            "loginMessage",
+
+            "Não foi possível conectar ao Supabase."
+
+        );
+
+        $("loginButton").textContent =
+            "Conexão indisponível";
+
+        $("loginButton").disabled = true;
+
+    }
+
+}
+
+/* ======================================
+   LOGIN
+====================================== */
+
+$("loginForm").addEventListener(
+
+    "submit",
+
+    async function (event) {
+
+        event.preventDefault();
+
+        if (!client) return;
+
+        $("loginButton").disabled = true;
+
+        $("loginButton").textContent =
+            "Entrando...";
+
+        setMessage("loginMessage", "");
+
+        try {
+
+            const { data, error } =
+
+                await client.auth.signInWithPassword({
+
+                    email: $("email").value.trim(),
+
+                    password: $("password").value
+
+                });
+
+            if (error || !data.session) {
+
+                setMessage(
+
+                    "loginMessage",
+
+                    "E-mail ou senha inválidos, ou falha de conexão."
+
+                );
+
+                return;
+
+            }
+
+            await showDashboard(data.session);
+
+        } catch (error) {
+
+            console.error(error);
+
+            setMessage(
+
+                "loginMessage",
+
+                "Erro de conexão. Tente novamente."
+
+            );
+
+        } finally {
+
+            $("loginButton").disabled = false;
+
+            $("loginButton").textContent =
+                "Entrar no sistema";
+
+        }
+
+    }
+
+);
+
+/* ======================================
+   LOGOUT
+====================================== */
+
+$("logoutButton").addEventListener(
+
+    "click",
+
+    async function () {
+
+        if (!client) return;
+
+        this.disabled = true;
+
+        try {
+
+            const { error } =
+
+                await client.auth.signOut();
+
+            if (error) throw error;
+
+            $("loginForm").reset();
+
+            showLogin();
+
+        } catch (error) {
+
+            setMessage(
+
+                "dashboardMessage",
+
+                "Não foi possível encerrar a sessão."
+
+            );
+
+        } finally {
+
+            this.disabled = false;
+
+        }
+
+    }
+
+);
+
+/* ======================================
+   MINHA CONTA
+====================================== */
+
+$("accountButton").addEventListener(
+
+    "click",
+
+    () => {
+
+        $("passwordForm").reset();
+
+        setMessage("accountMessage", "");
+
+        $("accountModal").hidden = false;
+
+    }
+
+);
+
+$("closeAccountButton").addEventListener(
+
+    "click",
+
+    () => {
+
+        $("accountModal").hidden = true;
+
+        $("passwordForm").reset();
+
+    }
+
+);
+
+/* ======================================
+   ALTERAR SENHA
+====================================== */
+
+$("passwordForm").addEventListener(
+
+    "submit",
+
+    async function (event) {
+
+        event.preventDefault();
+
+        if (!client || !currentUser) return;
+
+        const newPassword =
+            $("newPassword").value;
+
+        const confirmPassword =
+            $("confirmPassword").value;
+
+        if (newPassword.length < 8) {
+
+            setMessage(
+
+                "accountMessage",
+
+                "A senha deve possuir pelo menos 8 caracteres."
+
+            );
+
+            return;
+
+        }
+
+        if (newPassword !== confirmPassword) {
+
+            setMessage(
+
+                "accountMessage",
+
+                "As senhas não coincidem."
+
+            );
+
+            return;
+
+        }
+
+        $("changePasswordButton").disabled = true;
+
+        try {
+
+            const { error } =
+
+                await client.auth.updateUser({
+
+                    password: newPassword
+
+                });
+
+            if (error) throw error;
+
+            setMessage(
+
+                "accountMessage",
+
+                "Senha alterada com sucesso.",
+
+                true
+
+            );
+
+            this.reset();
+
+        } catch (error) {
+
+            setMessage(
+
+                "accountMessage",
+
+                "Não foi possível alterar a senha. Pode ser necessário entrar novamente."
+
+            );
+
+        } finally {
+
+            $("changePasswordButton").disabled = false;
+
+        }
+
+    }
+
+);
+
+/* ======================================
+   CADASTRO ADMINISTRATIVO
+====================================== */
+
+$("createUserForm").addEventListener(
+
+    "submit",
+
+    async function (event) {
+
+        event.preventDefault();
+
+        if (!client || !currentUser || !isAdmin) {
+
+            return;
+
+        }
+
+        if (!ADMIN_FUNCTION_READY) {
+
+            setMessage(
+
+                "usersMessage",
+
+                "A função administrativa ainda não foi configurada."
+
+            );
+
+            return;
+
+        }
+
+        $("createUserButton").disabled = true;
+
+        try {
+
+            const { data, error } =
+
+                await client.functions.invoke(
+
+                    "create-user",
+
+                    {
+
+                        body: {
+
+                            name:
+                                $("newUserName").value.trim(),
+
+                            email:
+                                $("newUserEmail").value.trim(),
+
+                            password:
+                                $("newUserPassword").value,
+
+                            role:
+                                $("newUserRole").value
+
+                        }
+
+                    }
+
+                );
+
+            if (error || data?.error || data?.success !== true) {
+
+                throw new Error(
+                    "Falha no cadastro."
+                );
+
+            }
+
+            setMessage(
+
+                "usersMessage",
+
+                "Usuário cadastrado com sucesso.",
+
+                true
+
+            );
+
+            this.reset();
+
+        } catch (error) {
+
+            setMessage(
+
+                "usersMessage",
+
+                "Não foi possível cadastrar o usuário."
+
+            );
+
+        } finally {
+
+            $("createUserButton").disabled = false;
+
+        }
+
+    }
+
+);
+
+$("closeUsersButton").addEventListener(
+
+    "click",
+
+    () => {
+
+        $("usersModal").hidden = true;
+
+        $("createUserForm").reset();
+
+    }
+
+);
+
+/* ======================================
+   INICIAR SISTEMA
+====================================== */
+
+updateIcons();
+
+initialize();
+
+</script>
+
+</body>
+</html>
+
